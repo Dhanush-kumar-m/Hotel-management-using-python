@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1><i class="fas fa-bed"></i> Room Management</h1>
+        <p>View and manage all hotel rooms</p>
+    </div>
+
+    <div class="rooms-grid">
+        {% for room in rooms %}
+        <div class="room-card {{ 'available' if room.available else 'occupied' }}">
+            <div class="room-header">
+                <h3>Room {{ room.number }}</h3>
+                <span class="room-type">{{ room.type }}</span>
+            </div>
+            <div class="room-price">${{ room.price }}/night</div>
+            <div class="room-status {{ 'available' if room.available else 'occupied' }}">
+                <i class="fas fa-circle"></i>
+                {{ 'Available' if room.available else 'Occupied' }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

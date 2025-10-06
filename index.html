@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>🏨 Welcome to Hotel Management</h1>
+    <p>Manage your hotel operations with ease and efficiency</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-number">{{ total_rooms }}</span>
+        <span class="stat-label">Total Rooms</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ available_rooms }}</span>
+        <span class="stat-label">Available Rooms</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ occupied_rooms }}</span>
+        <span class="stat-label">Occupied Rooms</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ total_bookings }}</span>
+        <span class="stat-label">Total Bookings</span>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+        <a href="{{ url_for('add_booking') }}" class="action-btn primary">
+            <i class="fas fa-plus-circle"></i>
+            New Booking
+        </a>
+        <a href="{{ url_for('view_bookings') }}" class="action-btn secondary">
+            <i class="fas fa-list-alt"></i>
+            View Bookings
+        </a>
+        <a href="{{ url_for('room_management') }}" class="action-btn primary">
+            <i class="fas fa-bed"></i>
+            Manage Rooms
+        </a>
+    </div>
+</div>
+{% endblock %}

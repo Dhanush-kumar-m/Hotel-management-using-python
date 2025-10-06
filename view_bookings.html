@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1><i class="fas fa-list-alt"></i> All Bookings</h1>
+        <p>Manage and view all hotel bookings</p>
+    </div>
+
+    {% if bookings %}
+    <div class="table-container">
+        <table class="bookings-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Guest Name</th>
+                    <th>Room</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>#{{ booking.id }}</td>
+                    <td>{{ booking.guest_name }}</td>
+                    <td>Room {{ booking.room_number }} ({{ booking.room_type }})</td>
+                    <td>{{ booking.check_in }}</td>
+                    <td>{{ booking.check_out }}</td>
+                    <td>${{ booking.total_price }}</td>
+                    <td>
+                        <span class="status-badge status-{{ booking.status.lower().replace(' ', '-') }}">
+                            {{ booking.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if booking.status == 'Confirmed' %}
+                        <a href="{{ url_for('check_out', booking_id=booking.id) }}" class="btn btn-primary">
+                            <i class="fas fa-sign-out-alt"></i> Check Out
+                        </a>
+                        {% elif booking.status == 'Checked-Out' %}
+                        <span class="status-badge status-checked-out">Completed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="no-data">
+        <i class="fas fa-calendar-times"></i>
+        <h3>No Bookings Found</h3>
+        <p>Start by creating your first booking!</p>
+        <a href="{{ url_for('add_booking') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create Booking
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
