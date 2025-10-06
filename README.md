@@ -28,3 +28,38 @@ A modern, web-based hotel management system built with Flask that helps manage r
    ```bash
    git clone https://github.com/yourusername/hotel-management-system.git
    cd hotel-management-system
+
+
+
+
+---
+
+## 📁 Separate README for app.py
+
+```markdown
+# 🐍 app.py - Hotel Management System Backend
+
+## 📋 Overview
+
+This is the main Flask application file that powers the Hotel Management System. It handles all the backend logic, routing, and data management.
+
+## 🏗️ Application Structure
+
+### 🔑 Core Components
+
+- **Flask App Configuration**
+- **In-Memory Data Storage** (rooms and bookings)
+- **Route Handlers**
+- **Business Logic**
+
+### 📊 Data Models
+
+#### Room Structure
+```python
+{
+    "id": 1,
+    "number": "101", 
+    "type": "Single",
+    "price": 100,
+    "available": True
+}
